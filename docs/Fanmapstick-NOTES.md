@@ -2,6 +2,12 @@
 
 Not built yet. Written down so they are not lost.
 
+## More performance ideas (found while building v6.2, not built)
+- The shadow map is redrawn every frame although the sun's shadow camera does not depend on the view camera. Redrawing it only when an item, light or setting changes would save most of the shadow cost; it needs every place that changes the scene to flag it.
+- `preserveDrawingBuffer:true` makes the browser copy the drawing buffer each frame. Exports might work without it if the image is read straight after the render; needs testing on every export path.
+- Edges draws a second copy of every item; leave it off on slow computers.
+- Measured and ruled out: the 250 ms and 200 ms timers and the per-frame item, gizmo and edge code cost microseconds.
+
 ## Draw path items from the Placement tab (added v6.1)
 - Need a way to draw path items (roads, trails, streams, rivers) by hand from the Placement tab, instead of only getting them from generation.
 - How it should work: not decided yet. Benjamin will describe it later.
