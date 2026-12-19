@@ -1,10 +1,18 @@
 # BEVM (Bird's Eye View Map) – Changelog
 
-**Current version: 6.1.1** (shown in the tab title, the panel footer and the User Context page).
+**Current version: 6.2** (shown in the tab title, the panel footer and the User Context page).
 
 Single-file web app (`Fanmapstick-vX.Y.html`, Three.js r152 from jsDelivr). **From v5.5 every file is named Fanmapstick-version** (the app `Fanmapstick-v5.5.html`, the validator `Fanmapstick-theme-validator-v5.5.js`, the documents `Fanmapstick-CHANGELOG.md`, `Fanmapstick-THEME_FORMAT.md`, `Fanmapstick-NOTES.md`); older entries below still say bevm.html / bevm_vX.Y.html, which are the same file under its old name. Entries are summaries written as each change was made, not diffs. Each version keeps its own file (Fanmapstick-vX.Y.html).
 
 Conventions that have held throughout: the theme validator is regenerated from the app file on every version; 1 world unit = 1 tile; heights are in tiles; map is on the X/Z plane, +Y up, north = -Z; elevation is sampled at tile centres in 0.5 steps with the most common level as zero; the higher tile of a pair gets the cover value (lowest value wins when several mark one tile).
+
+## v6.2
+- **Performance box in the Settings tab, for slow computers.** Reported on Debian 13 with Firefox: the computer stuttered, tooltips stopped and Firefox said the tab was slowing down the browser. Measured cause: when the browser draws the 3D view in software (no graphics acceleration) every frame takes 100 to 300 ms. The app's own logic and timers cost microseconds, so the savings are all in drawing.
+  - **Quality**: High (default), Medium (75% scale, smaller shadows, 30 frames per second), Low (50% scale, shadows off, smooth edges off, 30 frames per second) or Custom.
+  - **Render scale** (25 to 100%): draws the map at a smaller size and stretches it. **Shadows**: Full, Smaller (1024 map instead of 2048) or Off. **Smooth edges** (antialiasing): on or off; it takes effect when the page reloads, and a Reload now button saves the map automatically first. **Frame limit**: none, 30, 20 or 15 frames per second.
+  - Stored on this computer only (localStorage key `bevm.perf`), not in the Control Schema or a map file, because the right values depend on the computer. Shadows Off or Smaller also apply to saved images, so set them back to Full before exporting.
+  - **Notice**: if the browser reports a software renderer, refuses a hardware-only WebGL context, or the view keeps drawing slower than about 9 frames per second, a small notice offers Use Low settings, Show the settings, Not now, or Don't show again.
+- Guide updated. Fanmapstick-theme-validator-v6.2.js regenerated (rules unchanged); it replaces the v6.1.1 file.
 
 ## v6.1.1
 - **Fixed: the home page button froze the app after "Don't open this page again" had been used.** When that choice was stored, the app hid the home page with a rule set at page load that was never removed. Pressing the home page button then made the map maker inert (as designed while the page is open) behind a page that never appeared, so nothing responded; Esc was the only way out. Opening the home page now removes that rule, so the page shows, closes and reopens normally. Found in v6.0.1 and also present in v6.0 and v6.1.
